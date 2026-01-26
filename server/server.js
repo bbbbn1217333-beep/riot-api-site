@@ -8,10 +8,21 @@ const REGION = "kr";
 
 app.get("/api/winloss", async (req, res) => {
   const { summonerName } = req.query;
+
   if (!summonerName) {
     return res.status(400).json({ error: "No summoner name" });
   }
 
+  // 🔴 프로덕션 키 없으면 여기서 끝 (중요)
+  if (!RIOT_KEY) {
+    return res.json({
+      win: 0,
+      loss: 0,
+      note: "Riot API not connected yet"
+    });
+  }
+
+  // ✅ 승인 후에만 실행되는 코드
   try {
     const summonerRes = await fetch(
       `https://${REGION}1.api.riotgames.com/lol/summoner/v4/summoners/by-name/${encodeURIComponent(summonerName)}`,
@@ -51,3 +62,4 @@ app.get("/api/winloss", async (req, res) => {
 app.listen(PORT, () => {
   console.log("Server running");
 });
+
