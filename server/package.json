@@ -1,0 +1,8 @@
+{
+  "name": "riot-proxy",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.19.0",
+    "node-fetch": "^3.3.2"
+  }
+}
