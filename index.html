@@ -1,30 +1,22 @@
+<div class="score">
+  <span id="win">0</span>W /
+  <span id="loss">0</span>L
+</div>
+
 <script>
 async function loadResult() {
   const streamerName = "Player1";
 
-  try {
-    const res = await fetch(
-      "https://riot-api-site.onrender.com/api/winloss?summonerName=" + streamerName
-    );
+  const res = await fetch(
+    "https://riot-api-site.onrender.com/api/winloss?summonerName=" + streamerName
+  );
+  const data = await res.json();
 
-    if (!res.ok) {
-      throw new Error("Server not ready");
-    }
-
-    const data = await res.json();
-
-    document.getElementById("win").innerText = data.win ?? 0;
-    document.getElementById("loss").innerText = data.loss ?? 0;
-  } catch (e) {
-    console.log("API not connected yet");
-
-    // 서버 없을 때 기본값
-    document.getElementById("win").innerText = 0;
-    document.getElementById("loss").innerText = 0;
-  }
+  document.getElementById("win").innerText = data.win;
+  document.getElementById("loss").innerText = data.loss;
 }
 
-document.addEventListener("DOMContentLoaded", loadResult);
+loadResult();
 </script>
 
 
