@@ -1,20 +1,140 @@
-<script>
-async function loadResult() {
-  const streamerName = "Player1";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Solo Queue Result Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  const res = await fetch(
-    "https://riot-api-site.onrender.com/api/winloss?summonerName=" + streamerName
-  );
-  const data = await res.json();
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
 
-  console.log("API response:", data); // ⭐ 이 줄 추가
+    .card {
+      background: #020617;
+      padding: 24px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
 
-  document.getElementById("win").innerText = data.win;
-  document.getElementById("loss").innerText = data.loss;
-}
+    h1 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
 
-loadResult();
-</script>
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #020617;
+      margin-bottom: 12px;
+    }
+
+    .score {
+      font-size: 32px;
+      margin: 16px 0;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Solo Queue Result Tracker</h1>
+
+    <input
+      id="summonerInput"
+      placeholder="Summoner Name"
+    />
+
+    <button onclick="loadResult()">Load Result</button>
+
+    <div class="score">
+      <span id="win">0</span>W /
+      <span id="loss">0</span>L
+    </div>
+
+    <div id="note" class="note"></div>
+
+    <footer>
+      Private, non-commercial tool<br />
+      Not affiliated with Riot Games
+    </footer>
+  </div>
+
+  <script>
+    async function loadResult() {
+      const summonerName =
+        document.getElementById("summonerInput").value.trim();
+
+      if (!summonerName) {
+        alert("소환사 닉네임을 입력하세요");
+        return;
+      }
+
+      try {
+        const res = await fetch(
+          "https://riot-api-site.onrender.com/api/winloss?summonerName=" +
+            encodeURIComponent(summonerName)
+        );
+
+        const data = await res.json();
+        console.log("API response:", data);
+
+        document.getElementById("win").innerText = data.win ?? 0;
+        document.getElementById("loss").innerText = data.loss ?? 0;
+
+        if (data.note) {
+          document.getElementById("note").innerText =
+            "ⓘ " + data.note;
+        } else {
+          document.getElementById("note").innerText = "";
+        }
+
+      } catch (e) {
+        alert("서버 연결 실패");
+        console.error(e);
+      }
+    }
+  </script>
+
+</body>
+</html>
+
 
 
 
