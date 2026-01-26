@@ -3,7 +3,7 @@ async function loadResult() {
   const streamerName = "Player1";
 
   const res = await fetch(
-    "https://riot-api-site.onrender.com//api/winloss?summonerName=" + streamerName
+    "https://riot-api-site.onrender.com/api/winloss?summonerName=" + streamerName
   );
   const data = await res.json();
 
